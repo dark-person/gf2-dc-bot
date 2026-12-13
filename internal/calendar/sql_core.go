@@ -102,6 +102,43 @@ func (c *Calendar) addCalendarItems(item CalendarItem) error {
 	return err
 }
 
+// insertRangedItem inserts a new row into calendar_ranged table.
+// Unlike addCalendarItems, this function returns an error if the row already exists.
+func (c *Calendar) insertRangedItem(item CalendarItem) error {
+	// Insert new record into calendar_ranged
+	_, err := c.db.Exec(
+		"INSERT INTO `calendar_ranged` (schedule_name, start_at, end_at, is_predicted, is_disabled) VALUES (?, ?, ?, ?, 0)",
+		item.Name, item.StartAt, item.EndAt, item.IsPredicted,
+	)
+
+	return err
+}
+
+// getScheduleNames retrieves all non-empty schedule names from const_schedule_name table.
+func (c *Calendar) getScheduleNames() ([]string, error) {
+	rows, err := c.db.Query("SELECT schedule_name FROM `const_schedule_name` WHERE schedule_name != '' ORDER BY schedule_name")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	// Loop through result rows
+	var names []string
+	for rows.Next() {
+		var name string
+		if err := rows.Scan(&name); err != nil {
+			return nil, err
+		}
+		names = append(names, name)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return names, nil
+}
+
 // Add given cycled event item to database.
 func (c *Calendar) addCycledEventItem(item CycledEventItem) error {
 	// Insert record back to database

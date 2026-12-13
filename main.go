@@ -30,6 +30,8 @@ func main() {
 		Str("Token", cfg.Token).
 		Str("Channels", cfg.ReminderChannel).
 		Str("Role", cfg.GunSmokeRemindRole).
+		Str("AdminChannel", cfg.AdminChannel).
+		Strs("AdminUsers", cfg.AdminUsers).
 		Msg("Config loaded.")
 
 	// Init discord

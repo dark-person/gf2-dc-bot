@@ -1,6 +1,10 @@
 package calendar
 
-import "time"
+import (
+	"fmt"
+	"slices"
+	"time"
+)
 
 // Get latest activity from database.
 func (c *Calendar) getLatestRangedActivity() ([]CalendarItem, error) {
@@ -44,4 +48,38 @@ func (c *Calendar) GetUpcomingDeadline(t time.Time) ([]CycledEventItem, error) {
 LEFT JOIN const_cycle_event const ON evt.cycle_event_id = const.cycle_event_id 
 WHERE deadline_at >= ? ORDER BY deadline_at`,
 		ConvertTimeToInt(t))
+}
+
+// GetScheduleNames returns all available event schedule names from const_schedule_name table.
+func (c *Calendar) GetScheduleNames() ([]string, error) {
+	return c.getScheduleNames()
+}
+
+// AddRangedActivity validates the event name and date range,
+// then inserts a new confirmed activity row into calendar_ranged table.
+func (c *Calendar) AddRangedActivity(name string, startAt int, endAt int) error {
+	// Validate date range order
+	if startAt <= 0 || endAt <= 0 || startAt > endAt {
+		return fmt.Errorf("invalid date range: %d ~ %d", startAt, endAt)
+	}
+
+	// Validate schedule name exists in const_schedule_name
+	names, err := c.getScheduleNames()
+	if err != nil {
+		return fmt.Errorf("failed to query schedule names: %v", err)
+	}
+
+	if !slices.Contains(names, name) {
+		return fmt.Errorf("unknown schedule name: %s", name)
+	}
+
+	// Build confirmed calendar item and insert into database
+	item := CalendarItem{
+		Name:        name,
+		StartAt:     startAt,
+		EndAt:       endAt,
+		IsPredicted: false,
+	}
+
+	return c.insertRangedItem(item)
 }

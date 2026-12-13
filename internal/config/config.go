@@ -20,8 +20,9 @@ type DiscordConfig struct {
 	// Role ID for gun-smoke frontline notification
 	GunSmokeRemindRole string `koanf:"gun-smoke-reminder.role-id"`
 
-	// Admin channels
-	AdminChannel string `koanf:"admin.channel"` // Channel ID for admin action
+	// Admin settings
+	AdminChannel string   `koanf:"admin.channel-id"` // Channel ID for admin action
+	AdminUsers   []string `koanf:"admin.user"`       // User IDs allowed to run admin commands
 }
 
 // Load yaml config from given path,
