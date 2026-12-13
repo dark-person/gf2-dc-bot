@@ -3,8 +3,6 @@ package dcbot
 import (
 	"github.com/bwmarrin/discordgo"
 	"github.com/rs/zerolog/log"
-
-	"github.com/dark-person/gf2-dc-bot/pkg/discordutils"
 )
 
 // This function will be called (due to AddHandler above)
@@ -25,32 +23,6 @@ func (bm *BotManager) messageCreate(s *discordgo.Session, m *discordgo.MessageCr
 
 	var isSent bool
 	var err error
-
-	// help command
-	if m.Content == "?help" {
-		err := discordutils.SendMsgToChannel(s, m.ChannelID, bm.persona.Help())
-		if err != nil {
-			log.Error().Err(err).Send()
-			return
-		}
-
-		return // Early return to prevent duplicate messages
-	}
-
-	// ----------------------------------------
-
-	// Check if reminder command calls
-	if m.Content == "!remind" {
-		err := discordutils.SendMsgToChannel(s, m.ChannelID, bm.getDailyReminderMsg())
-		if err != nil {
-			log.Error().Err(err).Send()
-			return
-		}
-
-		return // Early return to prevent duplicate messages
-	}
-
-	// ----------------------------------------
 
 	// Check if message is mention bot name
 	isSent, err = bm.persona.ReplyIfMentionBotName(s, m.ChannelID, m.Content)

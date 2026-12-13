@@ -74,8 +74,8 @@ func New(roleID string) api.BotPersona {
 func (p *personaWA2000) Help() string {
 	return "" +
 		"哼，記好這些指令了，沒有空格的:\n" +
-		"- `?help`: 幫助訊息\n" +
-		"- `!remind` : 提醒今天有什麼要做\n" +
+		"- `/gf2-help`: 幫助訊息\n" +
+		"- `/gf2-remind` : 提醒今天有什麼要做\n" +
 		"- `@我` : 哼\n"
 }
 

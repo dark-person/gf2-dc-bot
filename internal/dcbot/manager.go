@@ -61,9 +61,10 @@ func (bm *BotManager) Init(cfg *config.DiscordConfig, cal *calendar.Calendar) er
 		return fmt.Errorf("failed to create discord bot: %v", err)
 	}
 
-	// Add interaction listener for message
+	// Add interaction listener for message and slash commands
 	bm.session.Identify.Intents |= discordgo.IntentMessageContent
 	bm.session.AddHandler(bm.messageCreate)
+	bm.session.AddHandler(bm.interactionCreate)
 
 	err = bm.session.Open()
 	if err != nil {
@@ -72,6 +73,12 @@ func (bm *BotManager) Init(cfg *config.DiscordConfig, cal *calendar.Calendar) er
 
 	// Set calendar object
 	bm.cal = cal
+
+	// Register slash commands
+	err = bm.registerCommands()
+	if err != nil {
+		return fmt.Errorf("failed to register slash commands: %v", err)
+	}
 
 	bm.initialized = true
 	return nil
