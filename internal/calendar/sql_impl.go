@@ -19,6 +19,8 @@ func (c *Calendar) getLatestRangedActivity() ([]CalendarItem, error) {
     			is_predicted
     		FROM
     			calendar_ranged
+			WHERE
+				is_disabled = 0
     		ORDER BY
     			start_at DESC
     	)
@@ -48,6 +50,8 @@ func (c *Calendar) getLatestDeadline() ([]CycledEventItem, error) {
         	FROM
             	calendar_cycled_event evt
             	LEFT JOIN const_cycle_event const ON evt.cycle_event_id = const.cycle_event_id
+			WHERE
+				is_disabled = 0
         	ORDER BY
             	deadline_at DESC
     	)
@@ -67,6 +71,7 @@ func (c *Calendar) GetOngoingActivity(t time.Time) ([]CalendarItem, error) {
 		calendar_ranged
 	WHERE
 		start_at < ?
+		AND is_disabled = 0
 	ORDER BY
 		start_at
 	`
@@ -86,6 +91,7 @@ func (c *Calendar) GetCurrentActivity(t time.Time) ([]CalendarItem, error) {
 	WHERE
 		start_at <= ?
 		AND end_at >= ?
+		AND is_disabled = 0
 	ORDER BY
 		start_at
 	`

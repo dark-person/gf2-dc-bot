@@ -13,6 +13,7 @@ func (c *Calendar) IsFrontierConquest(t time.Time) (bool, error) {
 		start_at <= ?
 		AND end_at >= ?
 		AND schedule_name=?
+		AND is_disabled = 0
 	ORDER BY
 		start_at
 	`
@@ -43,6 +44,7 @@ func (c *Calendar) IsGunSmokeFrontline(t time.Time) (bool, error) {
 		start_at <= ?
 		AND end_at >= ?
 		AND schedule_name=?
+		AND is_disabled = 0
 	ORDER BY
 		start_at
 	`
@@ -73,6 +75,7 @@ func (c *Calendar) IsIntelligenceSupplies(t time.Time) (bool, error) {
 		start_at <= ?
 		AND end_at >= ?
 		AND schedule_name=?
+		AND is_disabled = 0
 	ORDER BY
 		start_at
 	`
