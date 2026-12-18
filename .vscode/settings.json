@@ -1,4 +1,7 @@
 {
+    "[go]": {
+        "files.trimTrailingWhitespace": true
+    },
     "[json]": {
         "editor.defaultFormatter": "vscode.json-language-features"
     },
@@ -22,11 +25,20 @@
             "scope": "workspace"
         }
     },
-    "cSpell.ignorePaths": ["vscode-extension", ".git/objects", ".vscode", ".vscode-insiders", "go.mod", "go.sum"],
+    "cSpell.ignorePaths": [
+        "vscode-extension",
+        ".git/objects",
+        ".vscode",
+        ".vscode-insiders",
+        "go.mod",
+        "go.sum"
+    ],
     "cSpell.languageSettings": [
         {
             "allowCompoundWords": false,
-            "dictionaries": ["go"],
+            "dictionaries": [
+                "go"
+            ],
             "languageId": "go"
         }
     ],
@@ -37,8 +49,13 @@
     "editor.formatOnSave": true,
     "editor.tabSize": 4,
     "editor.unicodeHighlight.includeStrings": false,
-    "go.buildFlags": ["-v"],
-    "go.testFlags": ["-v", "-count=1"],
+    "go.buildFlags": [
+        "-v"
+    ],
+    "go.testFlags": [
+        "-v",
+        "-count=1"
+    ],
     "go.testTags": "-v",
     "go.testTimeout": "300s",
     "gopls": {
