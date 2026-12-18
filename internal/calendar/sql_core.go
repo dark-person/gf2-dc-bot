@@ -4,7 +4,20 @@ import "time"
 
 // Core function to check if given time is within range of Frontier Conquest.
 func (c *Calendar) IsFrontierConquest(t time.Time) (bool, error) {
-	row, err := c.db.QueryRow("SELECT COUNT(*) FROM `calendar_ranged` WHERE start_at <= ? AND end_at >= ? AND schedule_name=? ORDER BY start_at", ConvertTimeToInt(t), ConvertTimeToInt(t), "拓界推進")
+	query := `
+	SELECT
+		COUNT(*)
+	FROM
+		calendar_ranged
+	WHERE
+		start_at <= ?
+		AND end_at >= ?
+		AND schedule_name=?
+	ORDER BY
+		start_at
+	`
+
+	row, err := c.db.QueryRow(query, ConvertTimeToInt(t), ConvertTimeToInt(t), "拓界推進")
 
 	if err != nil {
 		return false, err
@@ -21,7 +34,20 @@ func (c *Calendar) IsFrontierConquest(t time.Time) (bool, error) {
 
 // Core function to check if given time is within range of gun-smoke frontline.
 func (c *Calendar) IsGunSmokeFrontline(t time.Time) (bool, error) {
-	row, err := c.db.QueryRow("SELECT COUNT(*) FROM `calendar_ranged` WHERE start_at <= ? AND end_at >= ? AND schedule_name=? ORDER BY start_at", ConvertTimeToInt(t), ConvertTimeToInt(t), "塵煙")
+	query := `
+	SELECT
+		COUNT(*)
+	FROM
+		calendar_ranged
+	WHERE
+		start_at <= ?
+		AND end_at >= ?
+		AND schedule_name=?
+	ORDER BY
+		start_at
+	`
+
+	row, err := c.db.QueryRow(query, ConvertTimeToInt(t), ConvertTimeToInt(t), "塵煙")
 
 	if err != nil {
 		return false, err
@@ -38,7 +64,20 @@ func (c *Calendar) IsGunSmokeFrontline(t time.Time) (bool, error) {
 
 // Core function to check if given time is within range of gun-smoke frontline.
 func (c *Calendar) IsIntelligenceSupplies(t time.Time) (bool, error) {
-	row, err := c.db.QueryRow("SELECT COUNT(*) FROM `calendar_ranged` WHERE start_at <= ? AND end_at >= ? AND schedule_name=? ORDER BY start_at", ConvertTimeToInt(t), ConvertTimeToInt(t), "情報補給")
+	query := `
+	SELECT
+		COUNT(*)
+	FROM
+		calendar_ranged
+	WHERE
+		start_at <= ?
+		AND end_at >= ?
+		AND schedule_name=?
+	ORDER BY
+		start_at
+	`
+
+	row, err := c.db.QueryRow(query, ConvertTimeToInt(t), ConvertTimeToInt(t), "情報補給")
 
 	if err != nil {
 		return false, err
