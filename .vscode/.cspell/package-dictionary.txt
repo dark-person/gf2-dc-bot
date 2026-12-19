@@ -8,4 +8,5 @@ knadh
 koanf
 lazydb
 robfig
+Strs
 zerolog
