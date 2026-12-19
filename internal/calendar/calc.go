@@ -7,7 +7,7 @@ import (
 
 // Calculate the next ranged date by non-predicted data in database.
 func (c *Calendar) CalcNextRangedDate() error {
-	// Get Latest schedule item that is not predicted
+	// Get Latest schedule item
 	raw, err := c.getLatestRangedActivity()
 	if err != nil {
 		return fmt.Errorf("error when get confirmed ranged activity: %v", err)
@@ -28,7 +28,7 @@ func (c *Calendar) CalcNextRangedDate() error {
 	next := item.Copy()
 	next.StartAt = ConvertTimeToInt(ConvertIntToTime(next.StartAt).AddDate(0, 0, 21))
 	next.EndAt = ConvertTimeToInt(ConvertIntToTime(next.StartAt).AddDate(0, 0, 6))
-	next.IsPredicted = false
+	next.IsPredicted = true
 
 	// Insert latest record to database
 	err = c.addCalendarItems(next)
