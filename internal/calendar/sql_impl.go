@@ -50,8 +50,6 @@ func (c *Calendar) getLatestDeadline() ([]CycledEventItem, error) {
         	FROM
             	calendar_cycled_event evt
             	LEFT JOIN const_cycle_event const ON evt.cycle_event_id = const.cycle_event_id
-			WHERE
-				is_disabled = 0
         	ORDER BY
             	deadline_at DESC
     	)
